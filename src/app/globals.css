@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080b16;
+  --foreground: #f3f6ff;
+  --muted: #9fb1d1;
+  --card: rgba(20, 25, 45, 0.68);
+  --accent: #4f8cff;
+  --accent-2: #9b5cff;
 }
 
 @theme inline {
@@ -22,5 +26,231 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.page-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin: 0.5rem 0;
+}
+
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  padding: 1.2rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
+.glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background: radial-gradient(circle, rgba(79, 140, 255, 0.22), transparent 50%);
+  animation: pulse 6s linear infinite;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.grid-two {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.chips {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.lab-hint {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin-top: 0.35rem;
+}
+
+.login-form {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.login-form input,
+.login-form button {
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 12, 26, 0.72);
+  padding: 0.65rem 0.8rem;
+}
+
+.login-form button {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  cursor: pointer;
+  color: white;
+  font-weight: 700;
+}
+
+.login-form button:disabled {
+  opacity: 0.65;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.mode-switch button {
+  flex: 1;
+}
+
+.mode-switch .active {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.result {
+  color: #8bf4c8;
+  font-weight: 600;
+}
+
+.data-panel {
+  margin-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 1rem;
+}
+
+.data-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.data-top h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.table-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+}
+
+.table-tabs button,
+.pager button {
+  border-radius: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(10, 16, 32, 0.72);
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.table-tabs button.active {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-color: transparent;
+}
+
+.table-wrap {
+  overflow: auto;
+  max-height: 390px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.7rem;
+  background: rgba(5, 9, 20, 0.72);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  white-space: nowrap;
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(18, 24, 44, 0.98);
+}
+
+.slide-up {
+  animation: slideUp 0.6s ease both;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.2s;
+}
+.delay-3 {
+  animation-delay: 0.3s;
+}
+.delay-4 {
+  animation-delay: 0.4s;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
