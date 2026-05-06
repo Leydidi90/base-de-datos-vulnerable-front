@@ -56,7 +56,7 @@ export function LoginLab() {
       }
     } catch {
       setAuthenticated(false);
-      setResult("No fue posible conectar con el backend.");
+      setResult("No fue posible conectar con el sistema central.");
     } finally {
       setLoading(false);
     }
@@ -75,14 +75,14 @@ export function LoginLab() {
         total?: number;
       };
       if (!data.ok || !data.rows) {
-        setResult(data.message ?? "No fue posible cargar datos de tabla.");
+        setResult(data.message ?? "No fue posible cargar los registros.");
         return;
       }
       setCurrentTable(table);
       setRows(data.rows);
       setTotalRows(data.total ?? 0);
     } catch {
-      setResult("Error al consultar datos de tablas.");
+      setResult("Error en la consulta de base de datos.");
     } finally {
       setTableLoading(false);
     }
@@ -91,73 +91,87 @@ export function LoginLab() {
   const columns = rows.length > 0 ? Object.keys(rows[0]) : [];
 
   return (
-    <article className="card slide-up delay-4">
-      <h2>Acceso a banca en línea</h2>
-      <p className="hint">Selecciona el perfil de acceso para iniciar sesión.</p>
+    <article className="card slide-up">
+      <div className="login-header">
+        <h2>Acceso a Banca en Línea</h2>
+        <p className="hint">Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <div className="mode-switch">
+        <button
+          type="button"
+          className={mode === "vulnerable" ? "active" : ""}
+          onClick={() => setMode("vulnerable")}
+        >
+          Acceso Clásico
+        </button>
+        <button
+          type="button"
+          className={mode === "secure" ? "active" : ""}
+          onClick={() => setMode("secure")}
+        >
+          Acceso Protegido
+        </button>
+      </div>
+
       {mode === "vulnerable" ? (
-        <p className="hint lab-hint">
-          Perfil <b>Clásico</b>: validación en base de datos con consulta concatenada
-          (documentación técnica del curso).
-        </p>
+        <div className="lab-hint">
+          <strong>⚠️ Modo Clásico:</strong> Utiliza validación directa en DB. 
+          Ideal para demostraciones de inyección SQL controladas.
+        </div>
       ) : (
-        <p className="hint lab-hint">
-          Perfil <b>Protegido</b>: consultas parametrizadas. El bypass con payloads SQL
-          solo aplica en <b>Clásico</b>.
-        </p>
+        <div className="lab-hint">
+          <strong>✅ Modo Protegido:</strong> Utiliza sentencias preparadas. 
+          Blindado contra ataques de inyección de parámetros.
+        </div>
       )}
 
       <form className="login-form" onSubmit={submit}>
-        <div className="mode-switch">
-          <button
-            type="button"
-            className={mode === "vulnerable" ? "active" : ""}
-            onClick={() => setMode("vulnerable")}
-          >
-            Clásico
-          </button>
-          <button
-            type="button"
-            className={mode === "secure" ? "active" : ""}
-            onClick={() => setMode("secure")}
-          >
-            Protegido
-          </button>
+        <div className="input-group">
+          <label htmlFor="username">Nombre de Usuario</label>
+          <input
+            id="username"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            placeholder="Ej: admin"
+            autoCorrect="off"
+            spellCheck={false}
+            required
+          />
+        </div>
+        <div className="input-group">
+          <label htmlFor="password">Contraseña de Seguridad</label>
+          <input
+            id="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="••••••••"
+            type="password"
+            autoCorrect="off"
+            spellCheck={false}
+            required
+          />
         </div>
 
-        <input
-          value={username}
-          onChange={(event) => setUsername(event.target.value)}
-          placeholder="Usuario"
-          autoCorrect="off"
-          spellCheck={false}
-          required
-        />
-        <input
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="Contraseña"
-          type="password"
-          autoCorrect="off"
-          spellCheck={false}
-          required
-        />
-
         <button type="submit" disabled={loading}>
-          {loading
-            ? "Validando..."
-            : `Ingresar (${mode === "vulnerable" ? "clásico" : "protegido"})`}
+          {loading ? "Validando identidad..." : "Iniciar Sesión"}
         </button>
 
-        {result ? <p className="result">{result}</p> : null}
+        {result ? <div className="result">{result}</div> : null}
       </form>
 
       {authenticated ? (
         <section className="data-panel">
           <div className="data-top">
-            <h3>Datos del sistema</h3>
-            <span className="hint">
-              {currentTable} - {totalRows} registros
-            </span>
+            <div>
+              <h3>Consola de Administración</h3>
+              <p className="hint">
+                Mostrando tabla: <strong>{currentTable}</strong>
+              </p>
+            </div>
+            <div className="badge">
+              {totalRows} Registros encontrados
+            </div>
           </div>
 
           <div className="table-tabs">
@@ -168,22 +182,26 @@ export function LoginLab() {
                 className={currentTable === table ? "active" : ""}
                 onClick={() => loadTable(table)}
               >
-                {table}
+                {table.charAt(0).toUpperCase() + table.slice(1).replace("_", " ")}
               </button>
             ))}
           </div>
 
           <div className="table-wrap">
             {tableLoading ? (
-              <p className="hint">Cargando datos...</p>
+              <div style={{ padding: "2rem", textAlign: "center" }}>
+                <p className="hint">Consultando base de datos...</p>
+              </div>
             ) : rows.length === 0 ? (
-              <p className="hint">No hay registros disponibles.</p>
+              <div style={{ padding: "2rem", textAlign: "center" }}>
+                <p className="hint">No se encontraron registros en esta tabla.</p>
+              </div>
             ) : (
               <table className="data-table">
                 <thead>
                   <tr>
                     {columns.map((column) => (
-                      <th key={column}>{column}</th>
+                      <th key={column}>{column.replace("_", " ")}</th>
                     ))}
                   </tr>
                 </thead>
